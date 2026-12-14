@@ -1,5 +1,5 @@
 // ===== Setup =====
-const { SUPABASE_URL, SUPABASE_KEY, WHATSAPP, CURRENCY, DELIVERY_FEE = 0, INSTAPAY_ADDRESS, CARD_PAYMENTS } = window.CONFIG;
+const { SUPABASE_URL, SUPABASE_KEY, WHATSAPP, CURRENCY, DELIVERY_FEE = 0, INSTAPAY_ADDRESS, INSTAPAY_LINK, CARD_PAYMENTS } = window.CONFIG;
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let products = [];
@@ -182,10 +182,11 @@ function showResult(method, ref, total) {
       <div><small>Reference</small><strong>${ref}</strong></div>
     </div>
     <ol class="steps">
-      <li>Open the InstaPay app and send <strong>${money(total)}</strong> to the address above.</li>
+      <li>Tap <strong>Pay with InstaPay</strong> (or open the InstaPay app) and send <strong>${money(total)}</strong> to the address above.</li>
       <li>Take a screenshot of the successful transfer.</li>
       <li>Send it to us on WhatsApp. We ship once we see it.</li>
     </ol>
+    ${INSTAPAY_LINK ? `<a class="btn btn--line btn--full" target="_blank" rel="noopener" href="${esc(INSTAPAY_LINK)}">Pay with InstaPay</a>` : ""}
     <a class="btn btn--dark btn--full" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${waText}">Send screenshot on WhatsApp</a>` : `
     <p class="eyebrow">Order ${ref}</p>
     <h3>Order received.</h3>
