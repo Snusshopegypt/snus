@@ -4,7 +4,7 @@ Your store has three parts:
 
 | Part | What it is | Analogy |
 |---|---|---|
-| **The website** (these files on GitHub, hosted on Netlify) | What customers see | The shop window |
+| **The website** (these files on GitHub, hosted free on Cloudflare Pages) | What customers see | The shop window |
 | **Supabase** (the database) | Stores products, photos and orders | The stock room and order book |
 | **admin.html** (`snusegypt.store/admin.html`) | Your private control panel | The back office |
 
@@ -28,10 +28,20 @@ Follow the steps in this order.
 3. Tick **Auto Confirm User**.
 4. Go to **Authentication**, then **Sign In / Providers**, and turn **off** "Allow new users to sign up". This stops strangers from creating accounts.
 
-### C. Put the website online
-1. Upload every file and folder from this zip to your GitHub repo, keeping the `images/` and `media/` folders.
-2. On netlify.com: **Add new site**, then **Import an existing project**. Pick the repo, leave the build settings empty, and click **Deploy**.
-3. In Netlify, open **Domain management**, then **Add a domain**: `snusegypt.store`. Copy the DNS records Netlify shows into the site where you bought the domain.
+### C. Put the website online (Cloudflare Pages, free)
+1. Upload every file and folder to your GitHub repo, keeping the `images/` and `media/` folders.
+2. Make a free account at cloudflare.com and open the dashboard.
+3. Go to **Workers & Pages**, then **Create**, then the **Pages** tab, then **Connect to Git**. Allow Cloudflare to see your GitHub and pick the repo.
+4. On the build settings screen: Framework preset **None**, leave **Build command** empty, leave **Build output directory** empty. Click **Save and Deploy**.
+5. After a minute the shop is live at an address like `snusegypt.pages.dev`. Open it to check.
+
+**Connect your domain `snusegypt.store`:**
+1. In the Cloudflare dashboard, click **Add a domain**, type `snusegypt.store`, and choose the **Free** plan.
+2. Cloudflare shows two **nameservers** (e.g. `xxx.ns.cloudflare.com`). Go to the site where you bought the domain and replace its nameservers with these two. This can take a few hours to take effect.
+3. Back in **Workers & Pages**, open your project, then **Custom domains**, then **Set up a custom domain**. Add `snusegypt.store`, then do the same for `www.snusegypt.store`.
+4. HTTPS (the padlock) is set up automatically.
+
+From now on, every time you upload a change to GitHub, Cloudflare updates the live site by itself within a minute or two.
 
 ### D. Test it
 1. Open `snusegypt.store/admin.html` and log in.
@@ -163,4 +173,4 @@ Customers can't mark their own order as paid. Only you can, from admin.
 | `policies.html` | Policy pages |
 | `images/` | Starter product photos |
 | `media/` | How-to-use video |
-| `CNAME` | Your domain |
+| `CNAME` | Not used by Cloudflare. Harmless, you can leave it or delete it |

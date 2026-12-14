@@ -5,7 +5,7 @@ window.CONFIG = {
   SUPABASE_KEY: "sb_publishable_kA8lHzbMnfb0bAIPKg_t0w_UlcFVf_m",
   WHATSAPP: "201012030695", // country code + number, no "+" or spaces
   CURRENCY: "EGP",
-  DELIVERY_FEE: N/A,                    // EGP, flat fee added to every order
+  DELIVERY_FEE: 0,                      // EGP, flat fee added to every order
   INSTAPAY_ADDRESS: "ayman.mohamed7392/instapay/1hWCx4", // your InstaPay address (IPA) or phone
   CARD_PAYMENTS: false                 // turn on only after the card gateway is set up
 };
