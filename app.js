@@ -30,8 +30,10 @@ async function load() {
     return;
   }
   products = data;
-  $("#heroArt").innerHTML = products.filter(p => p.image_url && p.category === "pouch").slice(0, 3)
-    .map(p => `<img src="${esc(p.image_url)}" alt="">`).join("");
+  // Hero: first pouch (lowest "Order on page", i.e. SWAG) sits in the middle, in front, at full opacity
+  const [main, ...side] = products.filter(p => p.image_url && p.category === "pouch").slice(0, 3);
+  $("#heroArt").innerHTML = side.map(p => `<img src="${esc(p.image_url)}" alt="">`).join("")
+    + (main ? `<div class="hero__main"><img src="${esc(main.image_url)}" alt=""></div>` : "");
   renderFilters(); renderGrid(); renderCart();
 }
 
@@ -67,14 +69,19 @@ function renderGrid() {
         <div class="card__meta"><span>${esc(p.strength || p.flavour)}</span>${dots(p.level)}</div>
         <div class="card__foot">
           <span class="price">${priceHTML(p)}</span>
-          <button class="btn btn--dark add" data-add="${p.id}" ${p.in_stock ? "" : "disabled"}>${p.in_stock ? "Add" : "Sold out"}</button>
+        </div>
+        <div class="card__actions">
+          ${p.in_stock
+            ? `<button class="btn btn--line add" data-add="${p.id}">Add to cart</button><button class="btn btn--dark add" data-buy="${p.id}">Buy now</button>`
+            : `<button class="btn btn--dark add" disabled>Sold out</button>`}
         </div>
       </div>
     </article>`).join("") : `<p class="notice">Nothing here yet.</p>`;
 }
 $("#grid").onclick = (e) => {
-  const add = e.target.closest("[data-add]"), open = e.target.closest("[data-open]");
-  if (add) addToCart(add.dataset.add, 1);
+  const add = e.target.closest("[data-add]"), buy = e.target.closest("[data-buy]"), open = e.target.closest("[data-open]");
+  if (buy) buyNow(buy.dataset.buy, 1);
+  else if (add) addToCart(add.dataset.add, 1);
   else if (open) openProduct(open.dataset.open);
 };
 
@@ -98,20 +105,29 @@ function openProduct(id) {
       </dl>
       <div class="row">
         <div class="qty"><button id="mMinus">−</button><span id="mQ">1</span><button id="mPlus">+</button></div>
-        <button class="btn btn--dark" id="mAdd" ${p.in_stock ? "" : "disabled"}>${p.in_stock ? "Add to cart" : "Sold out"}</button>
+        <button class="btn btn--line" id="mAdd" ${p.in_stock ? "" : "disabled"}>${p.in_stock ? "Add to cart" : "Sold out"}</button>
+        ${p.in_stock ? `<button class="btn btn--dark" id="mBuy">Buy now</button>` : ""}
       </div>
     </div>`;
   $("#modal").hidden = false;
   $("#mMinus").onclick = () => { q = Math.max(1, q - 1); $("#mQ").textContent = q; };
   $("#mPlus").onclick = () => { q = Math.min(20, q + 1); $("#mQ").textContent = q; };
   $("#mAdd").onclick = () => { addToCart(p.id, q); $("#modal").hidden = true; };
+  if ($("#mBuy")) $("#mBuy").onclick = () => { $("#modal").hidden = true; buyNow(p.id, q); };
 }
 $("#modal").onclick = (e) => { if (e.target.closest("[data-close]")) $("#modal").hidden = true; };
 
 // ===== Cart =====
 let cart = store.get("cart", {});
 const saveCart = () => { store.set("cart", cart); renderCart(); };
-function addToCart(id, n) { cart[id] = Math.min(20, (cart[id] || 0) + n); saveCart(); toast("Added to cart"); }
+function addToCart(id, n, quiet) { cart[id] = Math.min(20, (cart[id] || 0) + n); saveCart(); if (!quiet) toast("Added to cart"); }
+// Buy now: add the item and jump straight to the checkout form
+function buyNow(id, n) {
+  addToCart(id, n, true);
+  openDrawer();
+  $("#checkout").scrollIntoView({ block: "start" });
+  setTimeout(() => $("#checkout [name=name]").focus({ preventScroll: true }), 300);
+}
 const cartLines = () => Object.entries(cart)
   .map(([id, q]) => ({ p: products.find(x => x.id === id), q }))
   .filter(l => l.p && l.p.in_stock && l.q > 0);
@@ -119,8 +135,6 @@ function renderCart() {
   const lines = cartLines();
   $("#cartCount").textContent = lines.reduce((s, l) => s + l.q, 0);
   const sub = lines.reduce((s, l) => s + l.q * l.p.price, 0);
-  $("#cartTotal").textContent = money(sub);
-  $("#cartDelivery").textContent = money(lines.length ? DELIVERY_FEE : 0);
   $("#cartGrand").textContent = money(lines.length ? sub + DELIVERY_FEE : 0);
   $("#cartItems").innerHTML = lines.length ? lines.map(({ p, q }) => `
     <div class="line">
@@ -138,7 +152,8 @@ $("#cartItems").onclick = (e) => {
 };
 const drawer = $("#drawer");
 const closeDrawer = () => { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); };
-$("#cartOpen").onclick = () => { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); };
+function openDrawer() { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); }
+$("#cartOpen").onclick = openDrawer;
 drawer.onclick = (e) => { if (e.target.closest("[data-close-cart]")) closeDrawer(); };
 
 // ===== Checkout: Cash on delivery / InstaPay / Card =====

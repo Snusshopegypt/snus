@@ -81,6 +81,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .price { font-weight: 700; font-size: 18px; }
 .price s { color: var(--muted); font-weight: 400; font-size: 14px; margin-left: 6px; }
 .add { padding: 10px 18px; font-size: 14px; }
+.card__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.card__actions .add { padding: 10px 8px; text-align: center; white-space: nowrap; }
+.card__actions .add:only-child { grid-column: 1 / -1; }
+.cart-icon { display: block; }
 
 .how { background: var(--ink); color: var(--paper); }
 .how ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 50px; }
@@ -176,6 +180,10 @@ details p { margin-top: 12px; color: #45443f; max-width: 680px; }
 .hero__art img:nth-child(1) { left: 0; top: 14%; transform: rotate(-9deg); }
 .hero__art img:nth-child(2) { right: 0; top: 0; transform: rotate(7deg); }
 .hero__art img:nth-child(3) { left: 24%; bottom: -6%; transform: rotate(-2deg); }
+/* Main tin (SWAG): centred, in front, fully opaque. The photo has a white square
+   background, so it is cut to the round tin instead of being blended. */
+.hero__main { position: absolute; left: 22%; top: 14%; width: 56%; z-index: 2; filter: drop-shadow(0 26px 30px rgba(0,0,0,.18)); }
+.hero__art .hero__main img { position: static; width: 100%; mix-blend-mode: normal; opacity: 1; transform: none; clip-path: circle(39% at 50% 52%); filter: none; }
 .card__img img, .modal__img img, .line img { mix-blend-mode: multiply; }
 .ph { width: 70%; aspect-ratio: 1; border-radius: 50%; border: 1px dashed #b9b5aa; display: grid; place-items: center; text-align: center; padding: 20px; font-weight: 700; color: var(--muted); font-size: 14px; }
 .line .ph { width: 64px; padding: 4px; font-size: 9px; }

@@ -38,6 +38,7 @@
     <a href="#faq">FAQ</a>
   </nav>
   <button class="cart-btn" id="cartOpen" aria-label="Open cart">
+    <svg class="cart-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-6.8H6.1"/></svg>
     Cart <span class="cart-count" id="cartCount">0</span>
   </button>
 </header>
@@ -45,8 +46,8 @@
 <section class="hero">
   <div class="hero__text">
     <p class="eyebrow">Nicotine pouches · Original stock</p>
-    <h1>Cold mint.<br><em>Delivered to your door.</em></h1>
-    <p class="lead">A short list of pouches we actually rate. Order in a minute. Pay cash on delivery or by InstaPay.</p>
+    <h1>Every flavour.<br><em>Delivered to your door.</em></h1>
+    <p class="lead">Original pouches in every flavour and strength. Order in a minute. Pay cash on delivery or by InstaPay.</p>
     <a href="#shop" class="btn btn--dark">Shop the range</a>
   </div>
   <div class="hero__art" id="heroArt" aria-hidden="true"></div>
@@ -95,7 +96,6 @@
   <h2>Questions</h2>
   <details><summary>What are nicotine pouches?</summary><p>Small white pouches you place under your upper lip. They contain nicotine and flavour, with no tobacco, no smoke and no spitting.</p></details>
   <details><summary>Which strength should I pick?</summary><p>The dots on each product show strength from 1 to 5. If you are new to pouches, don't start with a 5-dot product.</p></details>
-  <details><summary>How much is delivery?</summary><p>The delivery fee is shown in your cart before you order.</p></details>
   <details><summary>Which areas do you deliver to?</summary><p>All governorates in Egypt. Cairo and Giza orders placed before 2 PM ship the same day.</p></details>
   <details><summary>Can I return a product?</summary><p>For hygiene reasons, opened tins can't be returned. If your order arrives damaged or wrong, message us within 48 hours and we'll replace it.</p></details>
 </section>
@@ -131,8 +131,6 @@
     </div>
     <div class="drawer__items" id="cartItems"></div>
     <form class="checkout" id="checkout">
-      <div class="total small-row"><span>Subtotal</span><span id="cartTotal">0 EGP</span></div>
-      <div class="total small-row"><span>Delivery</span><span id="cartDelivery">0 EGP</span></div>
       <div class="total"><span>Total</span><strong id="cartGrand">0 EGP</strong></div>
       <input name="name" placeholder="Full name" required>
       <input name="phone" placeholder="Phone number" required inputmode="tel">
