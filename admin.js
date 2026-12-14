@@ -17,7 +17,7 @@ async function start() {
   $("#login").hidden = loggedIn;
   $("#panel").hidden = !loggedIn;
   $("#logout").hidden = !loggedIn;
-  if (loggedIn) { loadProducts(); loadOrders(); }
+  if (loggedIn) { loadSettings(); loadProducts(); loadOrders(); }
 }
 $("#login").onsubmit = async (e) => {
   e.preventDefault();
@@ -27,6 +27,27 @@ $("#login").onsubmit = async (e) => {
   if (!error) start();
 };
 $("#logout").onclick = async () => { await db.auth.signOut(); start(); };
+
+// ===== Under construction switch =====
+const UC_TEXT = {
+  true: "ON: visitors see the construction page. Products are hidden and nobody can order. You still see the shop while logged in.",
+  false: "OFF: the shop is open to everyone."
+};
+async function loadSettings() {
+  const { data, error } = await db.from("settings").select("under_construction").eq("id", 1).maybeSingle();
+  if (error || !data) { $("#ucText").textContent = "Run under-construction.sql in Supabase first."; return; }
+  $("#ucToggle").checked = data.under_construction; $("#ucToggle").disabled = false;
+  $("#ucText").textContent = UC_TEXT[data.under_construction];
+}
+$("#ucToggle").onchange = async (e) => {
+  const on = e.target.checked;
+  e.target.disabled = true;
+  const { data, error } = await db.from("settings").update({ under_construction: on }).eq("id", 1).select();
+  e.target.disabled = false;
+  if (error || !data?.length) { e.target.checked = !on; toast(error ? error.message : "Not allowed"); return; }
+  $("#ucText").textContent = UC_TEXT[on];
+  toast(on ? "Shop is now under construction" : "Shop is open");
+};
 
 // ===== Tabs =====
 document.querySelector(".tabs").onclick = (e) => {

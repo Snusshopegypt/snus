@@ -51,6 +51,9 @@ From now on, every time you upload a change to GitHub, Cloudflare updates the li
 
 ## 2. Daily use: the admin page
 
+### Under construction
+The switch at the top of admin turns the whole shop off. When it's **ON**, visitors only see a "We're getting ready" page, products are hidden and nobody can order. While you're logged in to admin, you still see the real shop, with an orange banner. Turn it **OFF** to open the shop again.
+
 ### Add a product
 1. Fill in the form at the top. Name and Price are required.
 2. Choose a photo. Use a square photo on a white background, for example 1000×1000.
@@ -173,6 +176,7 @@ Customers can't mark their own order as paid. Only you can, from admin.
 | `config.js` | Supabase URL, publishable key, WhatsApp number |
 | `setup.sql` | Run once in Supabase |
 | `update-payments.sql` | Only if you ran an older `setup.sql` |
+| `under-construction.sql` | Adds the Under construction switch in admin (already run) |
 | `fix-permissions.sql` | Only if the shop shows no products ("permission denied") |
 | `policies.html` | Policy pages |
 | `images/` | Starter product photos |

@@ -233,4 +233,26 @@ if (vid) {
   };
 }
 
-load();
+// ===== Under construction (switched in admin.html) =====
+// Visitors see the construction page; a logged-in admin sees the shop with a banner.
+async function start() {
+  const done = () => document.documentElement.classList.remove("checking");
+  const failsafe = setTimeout(done, 4000);   // never leave the page blank
+  try {
+    const { data } = await db.from("settings").select("under_construction").eq("id", 1).maybeSingle();
+    if (data?.under_construction) {
+      const { data: s } = await db.auth.getSession();
+      const admin = s.session ? (await db.rpc("is_admin")).data === true : false;
+      if (admin) $("#adminNote").hidden = false;
+      else {
+        $("#ucWhatsapp").href = `https://wa.me/${WHATSAPP}`;
+        $("#construction").hidden = false; $("#gate").hidden = true;
+        clearTimeout(failsafe); done();
+        return;
+      }
+    }
+  } catch {}
+  clearTimeout(failsafe); done();
+  load();
+}
+start();

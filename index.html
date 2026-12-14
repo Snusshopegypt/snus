@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="checking">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,18 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 </head>
 <body>
+
+<!-- Under construction page (switched on in admin.html) -->
+<div class="construction" id="construction" hidden>
+  <div class="construction__box">
+    <div class="construction__badge"><span>SNUS</span><em>Egypt</em></div>
+    <p class="eyebrow">Under construction</p>
+    <h1>We're getting<br><em>ready.</em></h1>
+    <p class="lead">Every flavour, fast delivery in Cairo &amp; Giza. Opening very soon.</p>
+    <a class="btn btn--dark" id="ucWhatsapp" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a>
+  </div>
+</div>
+<div class="admin-note" id="adminNote" hidden>Under construction is ON. Visitors see the construction page; only you see the shop. <a href="admin.html">Admin</a></div>
 
 <!-- Age gate -->
 <div class="gate" id="gate" hidden>
