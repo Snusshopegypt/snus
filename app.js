@@ -246,7 +246,7 @@ async function start() {
       if (admin) $("#adminNote").hidden = false;
       else {
         $("#ucWhatsapp").href = `https://wa.me/${WHATSAPP}`;
-        $("#construction").hidden = false; $("#gate").hidden = true;
+        $("#construction").hidden = false; document.documentElement.classList.add("uc-on");
         clearTimeout(failsafe); done();
         return;
       }

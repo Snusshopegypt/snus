@@ -88,6 +88,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 
 /* Under construction */
 .checking body > :not(#construction) { visibility: hidden; }  /* no flash of the shop while checking */
+.uc-on body > :not(#construction) { display: none; }          /* shop fully gone while under construction */
 .construction { position: fixed; inset: 0; z-index: 200; background: var(--paper); display: grid; place-items: center; padding: 24px; text-align: center; overflow: auto; }
 .construction[hidden] { display: none; }
 .construction__box { max-width: 560px; display: flex; flex-direction: column; align-items: center; }
