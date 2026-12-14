@@ -77,6 +77,15 @@ drop policy if exists "admin reads and updates orders" on public.orders;
 create policy "admin reads and updates orders" on public.orders
   for all using (public.is_admin()) with check (public.is_admin());
 
+-- 4b) Let the website talk to the tables (newer Supabase projects need this).
+--     The security rules above still decide what each visitor may do.
+grant usage on schema public to anon, authenticated;
+grant select on public.products to anon, authenticated;
+grant insert, update, delete on public.products to authenticated;
+grant insert on public.orders to anon, authenticated;
+grant select, update on public.orders to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- 5) Photo storage
 insert into storage.buckets (id, name, public) values ('product-images', 'product-images', true)
 on conflict (id) do nothing;
