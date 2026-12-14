@@ -171,6 +171,7 @@ Customers can't mark their own order as paid. Only you can, from admin.
 | `config.js` | Supabase URL, publishable key, WhatsApp number |
 | `setup.sql` | Run once in Supabase |
 | `update-payments.sql` | Only if you ran an older `setup.sql` |
+| `fix-permissions.sql` | Only if the shop shows no products ("permission denied") |
 | `policies.html` | Policy pages |
 | `images/` | Starter product photos |
 | `media/` | How-to-use video |
