@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin — Snus Egypt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a href="index.html" class="logo">SNUS<span>EGYPT</span> <small class="muted">admin</small></a>
+  <button class="cart-btn" id="logout" hidden>Log out</button>
+</header>
+
+<form class="login" id="login" hidden>
+  <h2>Admin login</h2>
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="password" type="password" placeholder="Password" required>
+  <button class="btn btn--dark">Log in</button>
+  <p class="err" id="loginErr"></p>
+</form>
+
+<main class="admin" id="panel" hidden>
+  <div class="tabs">
+    <button class="on" data-tab="products">Products</button>
+    <button data-tab="orders">Orders</button>
+  </div>
+
+  <section id="tab-products">
+    <form class="box" id="form">
+      <h3 id="formTitle" style="margin-bottom:16px">Add product</h3>
+      <input type="hidden" name="id">
+      <div class="fields">
+        <label>Type
+          <select name="category">
+            <option value="pouch">Pouch</option>
+            <option value="bundle">Bundle</option>
+            <option value="accessory">Accessory</option>
+          </select>
+        </label>
+        <label>Brand <input name="brand" placeholder="VELO (empty for bundles)"></label>
+        <label>Name * <input name="name" required placeholder="Freezing Peppermint"></label>
+        <label>Price (EGP) * <input name="price" type="number" min="0" required></label>
+        <label>Old price (offer) <input name="old_price" type="number" min="0" placeholder="Empty = no offer"></label>
+        <label>Badge <input name="badge" placeholder="-20%, New, Best seller"></label>
+        <label>Flavour <input name="flavour"></label>
+        <label>Nicotine <input name="strength" placeholder="12 mg / pouch"></label>
+        <label>Strength dots (0–5) <input name="level" type="number" min="0" max="5" value="0"></label>
+        <label>Format <input name="format" placeholder="Slim"></label>
+        <label>Pouches per tin <input name="pouches" type="number" min="0"></label>
+        <label>Order on page <input name="sort" type="number" value="100"></label>
+        <label class="wide">Description <textarea name="description" rows="3"></textarea></label>
+        <label class="wide">Photo (square, plain background) <input name="photo" type="file" accept="image/*"></label>
+        <label class="check"><input name="in_stock" type="checkbox" checked> In stock</label>
+        <label class="check"><input name="active" type="checkbox" checked> Show in shop</label>
+      </div>
+      <div class="row" style="margin-top:18px">
+        <button class="btn btn--dark" id="save">Save</button>
+        <button class="btn btn--line" type="reset" id="cancel">Clear</button>
+        <span class="err" id="formErr"></span>
+      </div>
+    </form>
+    <div class="box"><table class="table" id="list"></table></div>
+  </section>
+
+  <section id="tab-orders" hidden>
+    <div class="box"><table class="table" id="orders"></table></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snus Egypt — Original nicotine pouches, delivered in Egypt</title>
+  <meta name="description" content="Original SWAG, VELO, CAMO and KLINT nicotine pouches. Cash on delivery across Egypt. 18+ only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- Age gate -->
+<div class="gate" id="gate" hidden>
+  <div class="gate__box">
+    <p class="eyebrow">Snus Egypt</p>
+    <h2>Are you 18 or older?</h2>
+    <p class="muted">Our products contain nicotine and are sold to adults only.</p>
+    <div class="gate__actions">
+      <button class="btn btn--dark" id="gateYes">Yes, I am 18+</button>
+      <button class="btn btn--line" id="gateNo">No</button>
+    </div>
+    <p class="gate__denied" id="gateDenied" hidden>Sorry, you can't access this store.</p>
+  </div>
+</div>
+
+<div class="ticker">Cash on delivery across Egypt &nbsp;·&nbsp; Same-day dispatch in Cairo before 2 PM &nbsp;·&nbsp; 100% original stock</div>
+
+<header class="nav">
+  <a href="#" class="logo">SNUS<span>EGYPT</span></a>
+  <nav class="nav__links">
+    <a href="#shop">Shop</a>
+    <a href="#watch">How to use</a>
+    <a href="#how">Ordering</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <button class="cart-btn" id="cartOpen" aria-label="Open cart">
+    Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<section class="hero">
+  <div class="hero__text">
+    <p class="eyebrow">Nicotine pouches · Original stock</p>
+    <h1>Cold mint.<br><em>Delivered to your door.</em></h1>
+    <p class="lead">A short list of pouches we actually rate. Order in a minute. Pay cash on delivery or by InstaPay.</p>
+    <a href="#shop" class="btn btn--dark">Shop the range</a>
+  </div>
+  <div class="hero__art" id="heroArt" aria-hidden="true"></div>
+</section>
+
+<section class="facts">
+  <div><strong>Cash on delivery</strong><span>Pay when it arrives</span></div>
+  <div><strong>Fast dispatch</strong><span>Same day in Cairo before 2 PM</span></div>
+  <div><strong>Original stock</strong><span>Sealed original tins</span></div>
+  <div><strong>Real support</strong><span>Talk to us on WhatsApp</span></div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="section-head">
+    <h2>The range</h2>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="watch" id="watch">
+  <div class="watch__text">
+    <p class="eyebrow">New to pouches?</p>
+    <h2>How to use a<br><em>nicotine pouch.</em></h2>
+    <p class="lead">15 seconds. Tap a step to jump to it.</p>
+    <div class="chapters" id="chapters">
+      <button data-t="2"><span>01</span>Open the tin</button>
+      <button data-t="5"><span>02</span>Tuck it under your lip</button>
+      <button data-t="9"><span>03</span>Feel the tingle</button>
+      <button data-t="12"><span>04</span>Bin it cleanly</button>
+    </div>
+  </div>
+  <video class="watch__video" id="howVideo" src="media/how-to-use.mp4" poster="media/how-to-use.jpg" muted loop playsinline preload="metadata"></video>
+</section>
+
+<section class="how" id="how">
+  <h2>How ordering works</h2>
+  <ol>
+    <li><span>01</span><h3>Add to cart</h3><p>Pick your tins and quantities.</p></li>
+    <li><span>02</span><h3>Choose how to pay</h3><p>Cash on delivery, or InstaPay transfer.</p></li>
+    <li><span>03</span><h3>We deliver</h3><p>We call to confirm, then ship to your door.</p></li>
+  </ol>
+</section>
+
+<section class="faq" id="faq">
+  <h2>Questions</h2>
+  <details><summary>What are nicotine pouches?</summary><p>Small white pouches you place under your upper lip. They contain nicotine and flavour, with no tobacco, no smoke and no spitting.</p></details>
+  <details><summary>Which strength should I pick?</summary><p>The dots on each product show strength from 1 to 5. If you are new to pouches, don't start with a 5-dot product.</p></details>
+  <details><summary>How much is delivery?</summary><p>The delivery fee is shown in your cart before you order.</p></details>
+  <details><summary>Which areas do you deliver to?</summary><p>All governorates in Egypt. Cairo and Giza orders placed before 2 PM ship the same day.</p></details>
+  <details><summary>Can I return a product?</summary><p>For hygiene reasons, opened tins can't be returned. If your order arrives damaged or wrong, message us within 48 hours and we'll replace it.</p></details>
+</section>
+
+<footer class="footer">
+  <div>
+    <a href="#" class="logo">SNUS<span>EGYPT</span></a>
+    <p class="muted">snusegypt.store</p>
+  </div>
+  <div class="footer__links">
+    <a href="#" id="waFooter" target="_blank" rel="noopener">WhatsApp us</a>
+    <a href="policies.html#shipping">Shipping</a>
+    <a href="policies.html#returns">Returns</a>
+    <a href="policies.html#privacy">Privacy</a>
+    <a href="policies.html#terms">Terms</a>
+  </div>
+  <p class="warning">WARNING: This product contains nicotine. Nicotine is an addictive chemical. Sold to adults 18+ only.</p>
+</footer>
+
+<!-- Product dialog -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" id="modalBody"></div>
+</div>
+
+<!-- Cart drawer -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__backdrop" data-close-cart></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <h3>Your cart</h3>
+      <button class="x" data-close-cart aria-label="Close">×</button>
+    </div>
+    <div class="drawer__items" id="cartItems"></div>
+    <form class="checkout" id="checkout">
+      <div class="total small-row"><span>Subtotal</span><span id="cartTotal">0 EGP</span></div>
+      <div class="total small-row"><span>Delivery</span><span id="cartDelivery">0 EGP</span></div>
+      <div class="total"><span>Total</span><strong id="cartGrand">0 EGP</strong></div>
+      <input name="name" placeholder="Full name" required>
+      <input name="phone" placeholder="Phone number" required inputmode="tel">
+      <input name="area" placeholder="City / area" required>
+      <input name="address" placeholder="Street, building, floor, apartment" required>
+      <input name="notes" placeholder="Notes (optional)">
+      <fieldset class="pay">
+        <legend>Payment</legend>
+        <label><input type="radio" name="payment" value="cod" checked><span><strong>Cash on delivery</strong><small>Pay the courier at your door.</small></span></label>
+        <label><input type="radio" name="payment" value="instapay"><span><strong>InstaPay</strong><small>Transfer now, send the screenshot on WhatsApp.</small></span></label>
+        <label id="payCard"><input type="radio" name="payment" value="card"><span><strong>Card</strong><small>Visa / Mastercard / Meeza.</small></span></label>
+      </fieldset>
+      <button class="btn btn--dark btn--full" type="submit">Place order</button>
+    </form>
+    <div class="result" id="result" hidden></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
