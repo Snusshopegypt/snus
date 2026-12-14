@@ -147,8 +147,8 @@ details p { margin-top: 12px; color: #45443f; max-width: 680px; }
 .line .qty button { width: 30px; height: 32px; font-size: 15px; }
 .empty { padding: 40px 0; color: var(--muted); text-align: center; }
 .checkout { padding: 20px 24px 24px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 9px; }
-.checkout input { padding: 13px 14px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
-.checkout input:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
+.checkout input, .checkout select { padding: 13px 14px; border: 1px solid var(--line); border-radius: 4px; background: #fff; font: inherit; color: inherit; }
+.checkout input:focus, .checkout select:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
 .total { display: flex; justify-content: space-between; font-size: 17px; }
 
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 120px); background: var(--ink); color: var(--paper); padding: 12px 22px; border-radius: 999px; font-size: 14px; transition: transform .3s; z-index: 70; }

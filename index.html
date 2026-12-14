@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snus Egypt — Original nicotine pouches, delivered in Egypt</title>
-  <meta name="description" content="Original SWAG, VELO, CAMO and KLINT nicotine pouches. Cash on delivery across Egypt. 18+ only.">
+  <meta name="description" content="Original SWAG, VELO, CAMO and KLINT nicotine pouches. Fast delivery in Cairo and Giza. 18+ only.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
   </div>
 </div>
 
-<div class="ticker">Cash on delivery across Egypt &nbsp;·&nbsp; Same-day dispatch in Cairo before 2 PM &nbsp;·&nbsp; 100% original stock</div>
+<div class="ticker">Fast delivery in Cairo &amp; Giza &nbsp;·&nbsp; Same-day dispatch before 2 PM &nbsp;·&nbsp; 100% original stock</div>
 
 <header class="nav">
   <a href="#" class="logo">SNUS<span>EGYPT</span></a>
@@ -47,15 +47,15 @@
   <div class="hero__text">
     <p class="eyebrow">Nicotine pouches · Original stock</p>
     <h1>Every flavour.<br><em>Delivered to your door.</em></h1>
-    <p class="lead">Original pouches in every flavour and strength. Order in a minute. Pay cash on delivery or by InstaPay.</p>
+    <p class="lead">Original pouches in every flavour and strength. Order in a minute, pay by InstaPay, fast delivery in Cairo and Giza.</p>
     <a href="#shop" class="btn btn--dark">Shop the range</a>
   </div>
   <div class="hero__art" id="heroArt" aria-hidden="true"></div>
 </section>
 
 <section class="facts">
-  <div><strong>Cash on delivery</strong><span>Pay when it arrives</span></div>
-  <div><strong>Fast dispatch</strong><span>Same day in Cairo before 2 PM</span></div>
+  <div><strong>Pay by InstaPay</strong><span>Quick and easy transfer</span></div>
+  <div><strong>Fast delivery</strong><span>Cairo &amp; Giza, same day before 2 PM</span></div>
   <div><strong>Original stock</strong><span>Sealed original tins</span></div>
   <div><strong>Real support</strong><span>Talk to us on WhatsApp</span></div>
 </section>
@@ -87,7 +87,7 @@
   <h2>How ordering works</h2>
   <ol>
     <li><span>01</span><h3>Add to cart</h3><p>Pick your tins and quantities.</p></li>
-    <li><span>02</span><h3>Choose how to pay</h3><p>Cash on delivery, or InstaPay transfer.</p></li>
+    <li><span>02</span><h3>Pay by InstaPay</h3><p>Transfer, then send us the screenshot on WhatsApp.</p></li>
     <li><span>03</span><h3>We deliver</h3><p>We call to confirm, then ship to your door.</p></li>
   </ol>
 </section>
@@ -96,7 +96,7 @@
   <h2>Questions</h2>
   <details><summary>What are nicotine pouches?</summary><p>Small white pouches you place under your upper lip. They contain nicotine and flavour, with no tobacco, no smoke and no spitting.</p></details>
   <details><summary>Which strength should I pick?</summary><p>The dots on each product show strength from 1 to 5. If you are new to pouches, don't start with a 5-dot product.</p></details>
-  <details><summary>Which areas do you deliver to?</summary><p>All governorates in Egypt. Cairo and Giza orders placed before 2 PM ship the same day.</p></details>
+  <details><summary>Which areas do you deliver to?</summary><p>Cairo and Giza only, for now. Orders placed before 2 PM ship the same day.</p></details>
   <details><summary>Can I return a product?</summary><p>For hygiene reasons, opened tins can't be returned. If your order arrives damaged or wrong, message us within 48 hours and we'll replace it.</p></details>
 </section>
 
@@ -134,13 +134,17 @@
       <div class="total"><span>Total</span><strong id="cartGrand">0 EGP</strong></div>
       <input name="name" placeholder="Full name" required>
       <input name="phone" placeholder="Phone number" required inputmode="tel">
-      <input name="area" placeholder="City / area" required>
-      <input name="address" placeholder="Street, building, floor, apartment" required>
+      <select name="area" required aria-label="City">
+        <option value="">City (we deliver in Cairo and Giza)</option>
+        <option>Cairo</option>
+        <option>Giza</option>
+      </select>
+      <input name="address" placeholder="District, street, building, floor, apartment" required>
       <input name="notes" placeholder="Notes (optional)">
       <fieldset class="pay">
         <legend>Payment</legend>
-        <label><input type="radio" name="payment" value="cod" checked><span><strong>Cash on delivery</strong><small>Pay the courier at your door.</small></span></label>
-        <label><input type="radio" name="payment" value="instapay"><span><strong>InstaPay</strong><small>Transfer now, send the screenshot on WhatsApp.</small></span></label>
+        <label><input type="radio" name="payment" value="instapay" checked><span><strong>InstaPay</strong><small>Transfer now, send the screenshot on WhatsApp.</small></span></label>
+        <label id="payCod"><input type="radio" name="payment" value="cod"><span><strong>Cash on delivery</strong><small>Pay the courier at your door.</small></span></label>
         <label id="payCard"><input type="radio" name="payment" value="card"><span><strong>Card</strong><small>Visa / Mastercard / Meeza.</small></span></label>
       </fieldset>
       <button class="btn btn--dark btn--full" type="submit">Place order</button>

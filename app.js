@@ -1,5 +1,5 @@
 // ===== Setup =====
-const { SUPABASE_URL, SUPABASE_KEY, WHATSAPP, CURRENCY, DELIVERY_FEE = 0, INSTAPAY_ADDRESS, INSTAPAY_LINK, CARD_PAYMENTS } = window.CONFIG;
+const { SUPABASE_URL, SUPABASE_KEY, WHATSAPP, CURRENCY, DELIVERY_FEE = 0, INSTAPAY_ADDRESS, INSTAPAY_LINK, COD_PAYMENTS = true, CARD_PAYMENTS } = window.CONFIG;
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let products = [];
@@ -157,10 +157,10 @@ $("#cartOpen").onclick = openDrawer;
 drawer.onclick = (e) => { if (e.target.closest("[data-close-cart]")) closeDrawer(); };
 
 // ===== Checkout: Cash on delivery / InstaPay / Card =====
-if (!CARD_PAYMENTS) {
-  const c = $("#payCard"); c.classList.add("off"); c.querySelector("input").disabled = true;
-  c.querySelector("small").textContent = "Coming soon.";
-}
+// Payment options switched off in config.js show as "Coming soon."
+const comingSoon = (id) => { const c = $(id); c.classList.add("off"); c.querySelector("input").disabled = true; c.querySelector("small").textContent = "Coming soon."; };
+if (!CARD_PAYMENTS) comingSoon("#payCard");
+if (!COD_PAYMENTS) comingSoon("#payCod");
 const makeRef = () => "SE-" + Math.random().toString(36).slice(2, 8).toUpperCase();
 
 $("#checkout").onsubmit = async (e) => {

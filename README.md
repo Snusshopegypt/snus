@@ -125,6 +125,8 @@ Settings in `config.js`:
 - `INSTAPAY_ADDRESS`: your InstaPay address (e.g. `ayman@instapay`). **Change this before launch.**
 - `INSTAPAY_LINK`: your InstaPay payment link (in the InstaPay app: your profile, then share your payment link). Customers get a **Pay with InstaPay** button that opens it. Set to `""` to hide the button.
 - `DELIVERY_FEE`: flat delivery fee in EGP, added to every order.
+- `COD_PAYMENTS`: cash on delivery. `false` shows it as "Coming soon" at checkout; set `true` to turn it back on.
+- Delivery is Cairo and Giza only: the checkout's City list has just those two (in `index.html`, search for `name="area"`).
 
 **Already ran `setup.sql` before?** Then also run `update-payments.sql` once in the Supabase SQL Editor. It adds the payment columns.
 
